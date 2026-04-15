@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spurti | Digital Marketing × AI Automation</title>
+<meta name="description" content="Spurti Nadugaddi — Digital Marketing Strategist & AI Automation Expert. I build intelligent marketing systems that scale businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:#C9A96E;color:#0A0A0A}
+body{background:#0A0A0A;color:#F5F0E8;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+:root{
+--bg:#0A0A0A;--bg-alt:#111111;--cream:#F5F0E8;--gold:#C9A96E;--gold-light:#E8D5A8;
+--muted:#8A8A8A;--card-bg:#161616;--border:#222222;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(2deg)}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.6}}
+@keyframes expandLine{from{width:0}to{width:60px}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.fade-in{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-d1{transition-delay:.1s}.fade-d2{transition-delay:.2s}.fade-d3{transition-delay:.3s}
+.fade-d4{transition-delay:.4s}.fade-d5{transition-delay:.5s}.fade-d6{transition-delay:.6s}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+.section-pad{padding:120px 0}
+
+/* ── NAV ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s ease;border-bottom:1px solid transparent}
+.navbar.scrolled{background:rgba(10,10,10,.93);backdrop-filter:blur(20px);border-bottom-color:var(--border)}
+.navbar-inner{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{cursor:pointer;text-decoration:none}
+.logo-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-link{position:relative;cursor:pointer;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;padding:4px 0}
+.nav-link:hover,.nav-link.active{color:var(--cream)}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.mobile-toggle{display:none;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+.mobile-menu{display:none;flex-direction:column;gap:16px;padding:20px 40px;background:rgba(10,10,10,.96);border-top:1px solid var(--border)}
+.mobile-menu.open{display:flex}
+
+/* ── BUTTONS ── */
+.cta-btn{display:inline-flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:18px 40px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;transition:all .4s ease;text-decoration:none}
+.cta-btn:hover{background:var(--gold);color:var(--bg)}
+.cta-btn.secondary{border-color:var(--border);color:var(--cream)}
+.cta-btn.secondary:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* ── LABEL ── */
+.section-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.section-label::before{content:'';width:40px;height:1px;background:var(--gold);display:inline-block}
+.section-title{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1.15;margin-bottom:60px}
+.gold-italic{color:var(--gold);font-style:italic}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-circle{position:absolute;top:15%;right:8%;width:300px;height:300px;border:1px solid rgba(201,169,110,.08);border-radius:50%;animation:float 8s ease-in-out infinite}
+.hero-diamond{position:absolute;bottom:20%;left:5%;width:150px;height:150px;border:1px solid rgba(201,169,110,.06);transform:rotate(45deg);animation:float 10s ease-in-out infinite reverse}
+.hero-dot{position:absolute;top:40%;right:25%;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:pulse 3s ease-in-out infinite}
+.hero-tag{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:32px;animation:heroFadeUp 1s cubic-bezier(.16,1,.3,1) .2s both}
+.hero-tag-line{width:60px;height:1px;background:var(--gold);display:inline-block;animation:expandLine 1s ease forwards .5s}
+.hero h1{font-family:'Playfair Display',serif;font-size:78px;font-weight:800;line-height:1.05;margin-bottom:32px;animation:heroFadeUp 1s cubic-bezier(.16,1,.3,1) .4s both}
+.hero-sub{font-size:18px;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:48px;animation:heroFadeUp 1s cubic-bezier(.16,1,.3,1) .6s both}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap;animation:heroFadeUp 1s cubic-bezier(.16,1,.3,1) .8s both}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0}
+.marquee-track{display:flex;gap:60px;animation:marquee 25s linear infinite;white-space:nowrap}
+.marquee-item{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:20px}
+.marquee-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.bg-card{background:var(--card-bg);border:1px solid var(--border);padding:40px}
+.bg-card-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.bg-item{padding:16px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none}
+.bg-role{font-size:15px;color:var(--cream);font-weight:500}
+.bg-place{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px;padding:48px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-item{text-align:center}
+.stat-number{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--gold);display:block;line-height:1}
+.stat-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px;display:block}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.service-card{background:var(--card-bg);border:1px solid var(--border);padding:40px 32px;transition:all .4s ease;position:relative;overflow:hidden}
+.service-card:hover{border-color:rgba(201,169,110,.19)}
+.service-icon{font-size:36px;margin-bottom:24px;filter:grayscale(.5);transition:filter .3s}
+.service-card:hover .service-icon{filter:none}
+.service-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:14px}
+.service-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.service-features{display:flex;flex-direction:column;gap:8px}
+.service-feature{font-size:13px;color:var(--gold-light);display:flex;align-items:center;gap:8px}
+.service-feature::before{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* ── PROJECTS ── */
+.project-card{border:1px solid var(--border);border-radius:2px;padding:36px;cursor:pointer;transition:all .5s ease;position:relative;overflow:hidden;margin-bottom:20px}
+.project-card:hover{background:var(--card-bg);border-color:rgba(201,169,110,.25)}
+.project-bar{position:absolute;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transition:width .6s ease}
+.project-card:hover .project-bar{width:100%}
+.project-category{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.project-card h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--cream);margin-bottom:12px;line-height:1.3}
+.project-card>p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px}
+.project-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--border);color:var(--muted);text-transform:uppercase}
+.project-result{margin-top:20px;padding:14px 0 0;border-top:1px solid var(--border);font-size:13px;color:var(--gold-light)}
+
+/* ── TECH STACK ── */
+.tech-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.tech-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;padding:10px 20px;border:1px solid var(--border);color:var(--muted);transition:all .3s;cursor:default}
+.tech-tag:hover{border-color:rgba(201,169,110,.31);color:var(--cream)}
+
+/* ── CONTACT ── */
+.contact-center{text-align:center;max-width:700px;margin:0 auto}
+.contact-center h2{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.1;margin-bottom:24px}
+.contact-center>p{font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:48px}
+.contact-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.contact-loc{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin-top:48px;letter-spacing:2px}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border);padding:32px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:16px}
+.footer-brand span{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold)}
+.footer-copy{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+.hero h1{font-size:42px!important}
+.hero-sub{font-size:14px!important}
+.stat-number{font-size:36px}
+.about-grid,.services-grid{grid-template-columns:1fr!important}
+.stats-grid{grid-template-columns:repeat(2,1fr)!important}
+.nav-links{display:none!important}
+.mobile-toggle{display:block!important}
+.section-pad{padding:80px 0!important}
+.section-title{font-size:32px!important}
+.contact-center h2{font-size:36px!important}
+.container{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a class="logo" href="#home"><span class="logo-name">Spurti</span></a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.toggle('open')">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="nav-link" href="#home" onclick="this.parentElement.classList.remove('open')">Home</a>
+    <a class="nav-link" href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
+    <a class="nav-link" href="#services" onclick="this.parentElement.classList.remove('open')">Services</a>
+    <a class="nav-link" href="#projects" onclick="this.parentElement.classList.remove('open')">Projects</a>
+    <a class="nav-link" href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-circle"></div>
+  <div class="hero-diamond"></div>
+  <div class="hero-dot"></div>
+  <div class="container">
+    <div style="max-width:900px">
+      <div class="hero-tag"><span class="hero-tag-line"></span> Digital Marketing × AI Automation</div>
+      <h1>I Build <span class="gold-italic">Intelligent</span><br>Marketing Systems</h1>
+      <p class="hero-sub">Engineer turned marketer. I combine deep technical expertise with strategic marketing to help businesses automate growth, build premium brands, and leverage AI where it matters.</p>
+      <div class="hero-btns">
+        <a class="cta-btn" href="#projects">View Work ↗</a>
+        <a class="cta-btn secondary" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item" style="color:var(--gold)">AI Automation <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Digital Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">N8N Workflows <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">SEO Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">Brand Building <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Growth Hacking <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">Content Systems <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Lead Generation <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">AI Automation <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Digital Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">N8N Workflows <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">SEO Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">Brand Building <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Growth Hacking <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--gold)">Content Systems <span class="marquee-dot"></span></span>
+    <span class="marquee-item" style="color:var(--muted)">Lead Generation <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="fade-in"><div class="section-label">About</div></div>
+
+    <div class="about-grid">
+      <div class="fade-in fade-d1 about-text">
+        <h2 class="section-title" style="margin-bottom:32px">Where <span class="gold-italic">Engineering</span> Meets Marketing</h2>
+        <p>I'm Spurti — a Mechatronics Engineer turned Digital Marketing strategist with a passion for AI-powered automation. Currently finishing my MBA in Digital Marketing at Jain University, Bengaluru.</p>
+        <p>My engineering background gives me something most marketers don't have: the ability to <span style="color:var(--cream)">actually build</span> the systems I strategize. From N8N automation pipelines to React-based tools, I don't just plan — I ship.</p>
+        <p>Through <span style="color:var(--gold)">Spurti.AI</span>, I help businesses harness AI to automate marketing workflows, build premium digital presences, and create systems that scale without scaling headcount.</p>
+      </div>
+
+      <div class="fade-in fade-d3">
+        <div class="bg-card">
+          <h3 class="bg-card-title">Background</h3>
+          <div class="bg-item"><div class="bg-role">MBA in Digital Marketing</div><div class="bg-place">Jain University CMS B School, Bengaluru</div></div>
+          <div class="bg-item"><div class="bg-role">Trainee Engineer — Aerospace</div><div class="bg-place">Rossell Techsys</div></div>
+          <div class="bg-item"><div class="bg-role">Customer Service & Sales Ops</div><div class="bg-place">First Source Solutions</div></div>
+          <div class="bg-item" style="border-bottom:none"><div class="bg-role">B.E. Mechatronics Engineering</div><div class="bg-place">Undergraduate Degree</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="fade-in stat-item"><span class="stat-number" data-target="7" data-suffix="+">0</span><span class="stat-label">Projects Delivered</span></div>
+      <div class="fade-in fade-d1 stat-item"><span class="stat-number" data-target="5" data-suffix="+">0</span><span class="stat-label">AI Automations Built</span></div>
+      <div class="fade-in fade-d2 stat-item"><span class="stat-number" data-target="3" data-suffix="+">0</span><span class="stat-label">Industries Served</span></div>
+      <div class="fade-in fade-d3 stat-item"><span class="stat-number" data-target="80" data-suffix="/100">0</span><span class="stat-label">Avg Content Quality Score</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="section-pad" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">What I Do</div>
+      <h2 class="section-title" style="max-width:600px">Services That <span class="gold-italic">Scale</span> Your Business</h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="fade-in service-card">
+        <div class="service-icon">◈</div>
+        <h3>AI Marketing Automation</h3>
+        <p>I build intelligent systems that automate your marketing — from content creation to lead nurturing to review management. No manual busywork.</p>
+        <div class="service-features">
+          <span class="service-feature">N8N workflow design & deployment</span>
+          <span class="service-feature">AI-powered content pipelines</span>
+          <span class="service-feature">Automated review monitoring & response</span>
+          <span class="service-feature">Lead scoring & nurturing sequences</span>
+        </div>
+      </div>
+      <div class="fade-in fade-d1 service-card">
+        <div class="service-icon">△</div>
+        <h3>Digital Marketing Strategy</h3>
+        <p>Full-spectrum digital strategy grounded in data, not guesswork. From SEO to paid media to social — every channel working together.</p>
+        <div class="service-features">
+          <span class="service-feature">SEO & content strategy</span>
+          <span class="service-feature">Social media management</span>
+          <span class="service-feature">Competitor & brand audits</span>
+          <span class="service-feature">Campaign planning & execution</span>
+        </div>
+      </div>
+      <div class="fade-in fade-d2 service-card">
+        <div class="service-icon">◇</div>
+        <h3>Brand & Web Design</h3>
+        <p>Premium brand identities and websites that convert. I design digital experiences that feel as luxurious as your product.</p>
+        <div class="service-features">
+          <span class="service-feature">Brand identity & positioning</span>
+          <span class="service-feature">High-converting landing pages</span>
+          <span class="service-feature">UI/UX for web applications</span>
+          <span class="service-feature">Visual content systems</span>
+        </div>
+      </div>
+      <div class="fade-in fade-d3 service-card">
+        <div class="service-icon">⬡</div>
+        <h3>AI Product Consulting</h3>
+        <p>From chatbots to content engines — I help businesses identify where AI can 10x their operations and then build it.</p>
+        <div class="service-features">
+          <span class="service-feature">AI readiness assessment</span>
+          <span class="service-feature">Custom chatbot development</span>
+          <span class="service-feature">Workflow automation consulting</span>
+          <span class="service-feature">Tool selection & integration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title" style="max-width:650px">Projects That <span class="gold-italic">Prove</span> the Point</h2>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">Brand Strategy + Automation</div>
+      <h3>Neemsi — Fine Dining Digital Overhaul</h3>
+      <p>Complete digital transformation for a premium vegetarian fine dining restaurant in Bengaluru. Built a luxury brand identity, designed a high-end website, and deployed AI-powered review automation via N8N workflows.</p>
+      <div class="project-tags"><span class="project-tag">Brand Audit</span><span class="project-tag">N8N</span><span class="project-tag">Google Reviews AI</span><span class="project-tag">Website Design</span><span class="project-tag">Campaign Strategy</span></div>
+      <div class="project-result">↗ Automated review pipeline + 'Roots & Recipes' campaign concept delivered</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">AI Automation</div>
+      <h3>AI SEO Content Engine</h3>
+      <p>Built a 7-node N8N pipeline integrating SerpAPI for live SERP intelligence, Groq AI (LLaMA 3.3 70B), and Google Sheets/Docs. Generates 1,200-word SEO articles with custom JavaScript quality scoring hitting ~80/100.</p>
+      <div class="project-tags"><span class="project-tag">N8N</span><span class="project-tag">SerpAPI</span><span class="project-tag">Groq AI</span><span class="project-tag">JavaScript</span><span class="project-tag">Google Sheets</span></div>
+      <div class="project-result">↗ 5-system API integration producing publish-ready SEO content autonomously</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">SaaS Tool</div>
+      <h3>AI Outbound Sequence Generator</h3>
+      <p>Built a React-based AI tool that generates personalized multi-step outbound email sequences for B2B SaaS GTM teams. Designed for an agency pitch to demonstrate AI-driven sales enablement.</p>
+      <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">AI</span><span class="project-tag">B2B SaaS</span><span class="project-tag">Sales Automation</span><span class="project-tag">GTM</span></div>
+      <div class="project-result">↗ Full working prototype delivered for agency pitch</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">Product Build</div>
+      <h3>DentaBot — AI Chatbot for Dental Clinics</h3>
+      <p>Conceptualized and built an AI chatbot product targeting US/EU dental clinics. Created landing page with SEO meta tags, deployment pipeline via Netlify, and Google Search Console integration.</p>
+      <div class="project-tags"><span class="project-tag">AI Chatbot</span><span class="project-tag">Landing Page</span><span class="project-tag">SEO</span><span class="project-tag">Netlify</span><span class="project-tag">Product Strategy</span></div>
+      <div class="project-result">↗ End-to-end product from concept to deployed landing page</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">Research</div>
+      <h3>eWOM & Purchase Behaviour — MBA Thesis</h3>
+      <p>Investigating Electronic Word-of-Mouth credibility and its impact on purchase behaviour in the beauty & skincare industry. Statistical analysis with Cronbach's Alpha, Pearson correlation, EFA, and ANOVA across 124 respondents.</p>
+      <div class="project-tags"><span class="project-tag">Research</span><span class="project-tag">Statistics</span><span class="project-tag">Consumer Behaviour</span><span class="project-tag">Social Media</span><span class="project-tag">Beauty Industry</span></div>
+      <div class="project-result">↗ 60+ page thesis with rigorous statistical validation</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">Ed-Tech / Career Tool</div>
+      <h3>AI Placement Prep Tool</h3>
+      <p>Built an AI-powered placement preparation tool that helps students and job seekers practice interviews, generate STAR-method answers, and get real-time feedback. Designed to bridge the gap between academic knowledge and interview readiness.</p>
+      <div class="project-tags"><span class="project-tag">AI</span><span class="project-tag">React</span><span class="project-tag">Ed-Tech</span><span class="project-tag">Interview Prep</span><span class="project-tag">Career Development</span></div>
+      <div class="project-result">↗ Live tool helping candidates ace placement interviews</div>
+    </div>
+
+    <div class="fade-in project-card">
+      <div class="project-bar"></div>
+      <div class="project-category">Marketing Strategy</div>
+      <h3>Myntra Persona Marketing Case Study</h3>
+      <p>Developed a comprehensive persona-based marketing strategy for Myntra as an academic deliverable. Included audience segmentation, campaign frameworks, and channel strategy across a 16-slide presentation.</p>
+      <div class="project-tags"><span class="project-tag">Persona Marketing</span><span class="project-tag">E-commerce</span><span class="project-tag">Campaign Strategy</span><span class="project-tag">Audience Segmentation</span></div>
+      <div class="project-result">↗ Full case study with actionable marketing playbook</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECH STACK ══ -->
+<section style="padding:80px 0;background:var(--bg-alt)">
+  <div class="container">
+    <div class="fade-in" style="text-align:center;margin-bottom:48px">
+      <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold)">Tools & Technologies</span>
+    </div>
+    <div class="fade-in fade-d1 tech-wrap">
+      <span class="tech-tag">N8N</span><span class="tech-tag">SerpAPI</span><span class="tech-tag">Groq AI</span>
+      <span class="tech-tag">LLaMA 3.3</span><span class="tech-tag">React</span><span class="tech-tag">JavaScript</span>
+      <span class="tech-tag">Google Sheets API</span><span class="tech-tag">Google Docs API</span><span class="tech-tag">Netlify</span>
+      <span class="tech-tag">SEO Tools</span><span class="tech-tag">Canva</span><span class="tech-tag">Figma</span>
+      <span class="tech-tag">Google Analytics</span><span class="tech-tag">Meta Ads</span><span class="tech-tag">Google Ads</span>
+      <span class="tech-tag">HubSpot</span><span class="tech-tag">Mailchimp</span><span class="tech-tag">Python Basics</span>
+      <span class="tech-tag">HTML/CSS</span><span class="tech-tag">WordPress</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="contact-center">
+      <div class="fade-in">
+        <div class="section-label" style="justify-content:center">Get In Touch</div>
+        <h2>Let's Build Something<br><span class="gold-italic">Extraordinary</span></h2>
+        <p>Whether you need an AI-powered marketing system, a premium brand overhaul, or a custom automation workflow — I'd love to hear about your project.</p>
+      </div>
+      <div class="fade-in fade-d2 contact-btns">
+        <a class="cta-btn" href="mailto:schristy2498@gmail.com">Email Me ↗</a>
+        <a class="cta-btn secondary" href="https://instagram.com/christybuilds.ai" target="_blank" rel="noopener noreferrer">@ChristyBuilds.AI ↗</a>
+        <a class="cta-btn secondary" href="https://www.linkedin.com/in/spurtinadugaddi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="fade-in fade-d3">
+        <p class="contact-loc">BENGALURU, INDIA · OPEN TO REMOTE & HYBRID</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="footer-brand">Spurti<span>.AI</span></span>
+    <span class="footer-copy">© DESIGNED WITH AI</span>
+  </div>
+</footer>
+
+<script>
+// ── Navbar scroll effect ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// ── Active nav link on scroll ──
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  let current='home';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)current=s.id});
+  navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+current)});
+});
+
+// ── Fade-in on scroll ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// ── Animated counters ──
+const counterObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&!e.target.dataset.counted){
+      e.target.dataset.counted='true';
+      const target=+e.target.dataset.target;
+      const suffix=e.target.dataset.suffix||'';
+      let count=0;
+      const step=Math.ceil(target/60);
+      const timer=setInterval(()=>{
+        count+=step;
+        if(count>=target){count=target;clearInterval(timer)}
+        e.target.textContent=count+suffix;
+      },16);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stat-number[data-target]').forEach(el=>counterObs.observe(el));
+</script>
+</body>
+</html>
